@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans KR", sans-serif;
+  background: #faf8ef;
+  color: #776e65;
+}
+
+.container {
+  width: min(100%, 560px);
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.title span {
+  color: #9d948b;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.scores {
+  display: flex;
+  gap: 6px;
+}
+
+.score-box {
+  min-width: 72px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #bbada0;
+  color: #f9f6f2;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.score-box span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.95;
+}
+
+.score-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 22px;
+}
+
+.new-game-btn {
+  border: 0;
+  border-radius: 4px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.new-game-btn:hover {
+  filter: brightness(1.05);
+}
+
+.new-game-btn.small {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.game-wrap {
+  margin-top: 22px;
+}
+
+.game-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #bbada0;
+  border-radius: 6px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.grid-background,
+.tiles-layer {
+  position: absolute;
+  inset: 12px;
+}
+
+.grid-background {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cell {
+  border-radius: 3px;
+  background: rgba(238, 228, 218, 0.35);
+}
+
+.tile {
+  position: absolute;
+  width: calc((100% - 36px) / 4);
+  height: calc((100% - 36px) / 4);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 50px;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.tile.tile-2 {
+  background: #eee4da;
+  color: #776e65;
+}
+.tile.tile-4 {
+  background: #ede0c8;
+  color: #776e65;
+}
+.tile.tile-8 {
+  background: #f2b179;
+  color: #f9f6f2;
+}
+.tile.tile-16 {
+  background: #f59563;
+  color: #f9f6f2;
+}
+.tile.tile-32 {
+  background: #f67c5f;
+  color: #f9f6f2;
+}
+.tile.tile-64 {
+  background: #f65e3b;
+  color: #f9f6f2;
+}
+.tile.tile-128 {
+  background: #edcf72;
+  color: #f9f6f2;
+  font-size: 42px;
+}
+.tile.tile-256 {
+  background: #edcc61;
+  color: #f9f6f2;
+  font-size: 42px;
+}
+.tile.tile-512 {
+  background: #edc850;
+  color: #f9f6f2;
+  font-size: 42px;
+}
+.tile.tile-1024 {
+  background: #edc53f;
+  color: #f9f6f2;
+  font-size: 34px;
+}
+.tile.tile-2048 {
+  background: #edc22e;
+  color: #f9f6f2;
+  font-size: 34px;
+}
+.tile.tile-super {
+  background: #3c3a32;
+  color: #f9f6f2;
+  font-size: 30px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(238, 228, 218, 0.74);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  z-index: 10;
+}
+
+.overlay p {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.overlay .overlay-submessage {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #6f665d;
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.overlay-btn {
+  border: 0;
+  border-radius: 4px;
+  background: #8f7a66;
+  color: #fff;
+  font-size: 15px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.help {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(119, 110, 101, 0.2);
+  color: #7c736a;
+  font-size: 14px;
+}
+
+.leaderboard-wrap {
+  margin-top: 16px;
+}
+
+.leaderboard-card {
+  background: #f0ebe4;
+  border: 1px solid #e1d8cd;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.leaderboard-card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.leaderboard-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.leaderboard-list li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-right {
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 52px;
+  }
+}

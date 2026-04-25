@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2048.io</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="top">
+        <div>
+          <h1 class="title">2048<span>.io</span></h1>
+          <p class="subtitle">숫자를 조합해서 2048 타일을 완성하세요!</p>
+        </div>
+        <div class="top-right">
+          <div class="scores">
+            <div class="score-box">
+              <span>SCORE</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="score-box">
+              <span>BEST</span>
+              <strong id="best">0</strong>
+            </div>
+          </div>
+          <button id="new-game-btn" class="new-game-btn">새로운 게임</button>
+        </div>
+      </header>
+
+      <section class="game-wrap">
+        <div class="game-board" id="game-board">
+          <div class="grid-background" id="grid-background"></div>
+          <div class="tiles-layer" id="tiles-layer"></div>
+          <div class="overlay hidden" id="overlay">
+            <p id="overlay-message">게임 오버!</p>
+            <p id="overlay-submessage" class="overlay-submessage hidden"></p>
+            <div class="overlay-buttons">
+              <button id="retry-btn" class="overlay-btn">다시 시도</button>
+              <button id="keep-going-btn" class="overlay-btn hidden">계속하기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="leaderboard-wrap">
+        <div class="leaderboard-card">
+          <h2>실시간 랭킹 TOP 10</h2>
+          <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        </div>
+      </section>
+
+      <footer class="help">
+        <p><b>게임 방법:</b> 방향키를 사용해 타일을 이동하세요. 같은 숫자의 타일 두 개가 닿으면 하나로 합쳐집니다!</p>
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

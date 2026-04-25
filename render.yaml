@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: game-2048-io
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_DIR
+        value: /var/data
+    disk:
+      name: game-2048-io-data
+      mountPath: /var/data
+      sizeGB: 1
